@@ -12,10 +12,10 @@ app = FastAPI()
 modelo = joblib.load("model.pkl")
 
 DB_CONFIG = {
-    "host": "locahost",
-    "user": "apiuser",
-    "password": "123456",
-    "database": "personas"
+    "host": os.getenv("DB_HOST"),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "database": os.getenv("DB_NAME")
 }
 
 class Persona(BaseModel):
